@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw
 from scipy.ndimage import gaussian_filter1d
 
 from ..camera import project
+from ..glctx import create_context
 from ..characters import _material, _palette, _skull
 from ..core import Mesh, V, ease, unit
 from ..export import _font, caption
@@ -80,7 +81,7 @@ class Renderer:
         self.words = [w for w in words if w["s"] >= scene.audio_start]
         self.w = width
         self.h = width * 16 // 9
-        ctx = self.ctx = gl.create_standalone_context(require=330)
+        ctx = self.ctx = create_context(require=330)
         print(ctx.info["GL_RENDERER"], flush=True)
         size = {540: (810, 1440), 1080: (1350, 2400), 2160: (2700, 4800)}[width]
         scale = 2 if width == 2160 else 1
